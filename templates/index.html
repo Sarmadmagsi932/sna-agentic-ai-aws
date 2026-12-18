@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Agentic AI - Sarmad Magsi 2K23/IT/141</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#1b2430}
+h1{font-size:22px}input{width:75%;padding:10px;border:1px solid #bbb;border-radius:6px}
+button{padding:10px 16px;border:0;background:#0b6bcb;color:#fff;border-radius:6px;cursor:pointer}
+pre{background:#f3f5f8;padding:12px;border-radius:6px;white-space:pre-wrap}
+.step{border-left:4px solid #0b6bcb;padding:6px 10px;margin:8px 0;background:#f8fafc}
+small{color:#667}
+</style></head><body>
+<h1>Agentic AI System (AWS EC2)</h1>
+<small>Sarmad Magsi | 2K23/IT/141 | System &amp; Network Administration</small>
+<p>Try: <i>What is the server info and time? Also calculate 25*4+10</i></p>
+<input id="q" placeholder="Give the agent an instruction..."> <button onclick="go()">Run Agent</button>
+<div id="out"></div><h3>History</h3><pre id="hist"></pre>
+<script>
+async function go(){
+ const r=await fetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instruction:q.value})});
+ const d=await r.json();
+ out.innerHTML='<p>Planner: <b>'+(d.mode||'')+'</b></p>'+(d.steps||[]).map(s=>'<div class="step"><b>'+s.tool+'</b>('+s.arg+')<br>'+s.output+'</div>').join('')||d.error;
+ hist_load();}
+async function hist_load(){const r=await fetch('/api/history');const d=await r.json();
+ hist.textContent=d.map(x=>'#'+x.id+' '+x.instruction+'  ['+x.tools+']').join('\n');}
+hist_load();
+</script></body></html>
